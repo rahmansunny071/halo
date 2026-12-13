@@ -1,0 +1,3 @@
+# Public: the demo calls it without a Supabase session. See llm-proxy/index.ts for its limits.
+[functions.llm-proxy]
+verify_jwt = false

@@ -1,0 +1,40 @@
+[project]
+name = "memory-agent"
+version = "0.1.0"
+description = "Memory tools, episodes and MemScore for the Halo memory-agent entry"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "pydantic>=2.6,<3",
+    "openai>=1.44,<3",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.2,<3"]
+data = ["convomem-arena @ git+https://github.com/rahmansunny071/convomem-arena@4c40c89", "datasketch>=1.6,<2"]
+dev = ["pytest>=8", "mcp>=2.2,<3"]
+# lane L10 weight editing on Apple silicon (python -m memory_agent.weightedit)
+weightedit = ["mlx-lm>=0.32,<0.33", "numpy>=2"]
+# lookup v2 embeddings (memory_agent.lookup_embed)
+lookup = ["model2vec>=0.6,<0.13", "numpy>=1.26"]
+interp = ["torch>=2.6", "transformers>=4.56", "safetensors>=0.4", "numpy>=1.26", "matplotlib>=3.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["memory_agent"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

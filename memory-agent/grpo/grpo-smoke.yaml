@@ -1,0 +1,55 @@
+# Issue #15: the 2-GPU multi-turn GRPO smoke test (trainer on GPU 0, vLLM on GPU 1).
+# Smoke only: a handful of steps on a few episodes, to prove the loop runs end to end.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2
+environment_type: memory_agent
+environment_kwargs:
+  max_turns_per_conversation: 8
+  reward_weights: {}            # RewardWeights defaults; see memory-agent/whitecircle/README.md
+  # Judge-only probes (~16%), graded on a sponsor's decision-model endpoint: on Modal the key comes
+  # from the `openrouter-secret` secret, on HF Jobs pass `--judge-key OPENROUTER_API_KEY`.
+  # max_spend ($) is a hard cap for the whole run.
+  judge: {backend: openrouter, max_spend: 0.5}   # smoke-tests the judge too
+max_turns: 96                   # model turns per episode, over all its conversations
+context_fields: [episode]       # the episode JSON column; the env reads it in reset
+rewards:
+  - source: environment         # probe pass rate plus the env's declared shaping terms
+  # No White Circle term here (Dec 4): at the account's current rate limit (about 5 event checks
+  # per 20 s, probed) a step of 8-16 full-view episodes would take an hour, and an episode the term
+  # can't score is dropped. The term stays in grpo-main.yaml for when the limit is raised.
+rollout_actor_budget: 16
+rollout_connection_timeout: 1500  # s; a cold vLLM job pulls its image and the weights first (default 120 s is too short)
+rollout_temperature: 0.7
+rollout_max_tokens: 2048        # per turn; replies are short (DONE, tool calls, a FINAL line)
+dataset:
+- /mnt/halo/data/rl/train.jsonl   # dataset_row() rows: the Modal volume, or the HF Jobs mount
+test_size: 0.05
+num_generations: 4
+beta: 0.01
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+per_device_train_batch_size: 1   # long multi-session episodes: 2 ran out of 96 GB at step 8 (Dec 4)
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 8   # x2 with the halved batch: same effective batch
+max_steps: 10
+learning_rate: 5.0e-06
+lr_scheduler_type: constant
+warmup_steps: 0
+gradient_checkpointing: true
+use_chunked_grpo_logprobs: true   # Qwen's 151k vocab: no full [B, T, vocab] logits
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+output_dir: /outputs/grpo-smoke
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 5                   # one mid-run checkpoint (adapter + optimizer), for the resume test
+save_total_limit: 2
+logging_steps: 1
+logging_first_step: true
+report_to: none
+log_completions: true
+num_completions_to_print: 2

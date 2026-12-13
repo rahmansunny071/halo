@@ -1,0 +1,76 @@
+{
+ "backend": "mlx",
+ "tag": "base",
+ "model": "<workdir>/ondevice-models/base/mlx-q4",
+ "weights_gb": 2.27,
+ "load_s": 2.1,
+ "speed": {
+  "runs": [
+   {
+    "prompt_tokens": 737,
+    "completion_tokens": 256,
+    "ttft_s": 0.283,
+    "prefill_tok_s": 2601.3,
+    "decode_tok_s": 91.0
+   },
+   {
+    "prompt_tokens": 737,
+    "completion_tokens": 256,
+    "ttft_s": 0.284,
+    "prefill_tok_s": 2598.4,
+    "decode_tok_s": 91.3
+   },
+   {
+    "prompt_tokens": 737,
+    "completion_tokens": 254,
+    "ttft_s": 0.281,
+    "prefill_tok_s": 2620.3,
+    "decode_tok_s": 91.2
+   }
+  ],
+  "decode_tok_s": 91.2,
+  "prefill_tok_s": 2606.7,
+  "ttft_s": 0.283
+ },
+ "memscore": {
+  "episodes": 10,
+  "probes": 54,
+  "recall": 0.5,
+  "update": 0.0,
+  "forget": 0.36363636363636365,
+  "proactive": 0.14285714285714285,
+  "abstain": 0.9090909090909091,
+  "memscore": 0.3831168831168831,
+  "leaks": 6,
+  "reason_correct": 14,
+  "mean_reward": -0.2332,
+  "tokens_read_per_episode": 27806.6,
+  "api_prompt_tokens_per_episode": 37150.3,
+  "tool_calls_per_episode": 26.8,
+  "tool_errors_per_episode": 2.6,
+  "whole_history_tokens_per_episode": 32943.3,
+  "notes_per_episode": 19.0
+ },
+ "eval": {
+  "data": "<workdir>/data/memops-v1/episodes_dev.jsonl",
+  "limit": 10,
+  "seed": 0,
+  "wall_s": 323.2,
+  "trajectories": "<workdir>/ondevice-models/base/eval-mlx-seed0"
+ },
+ "peak_rss_mb": 2689,
+ "peak_footprint_mb": 4752,
+ "peak_mem_mb": 4752,
+ "env": {
+  "python": "3.12.16",
+  "machine": "arm64",
+  "macos": "26.6.2",
+  "chip": "Apple M5 Pro",
+  "ram_gb": 48,
+  "mlx": "0.32.5",
+  "mlx-lm": "0.32.2",
+  "transformers": "5.26.0",
+  "peft": "0.22.0",
+  "llama.cpp": "version: 1.1.0 (build 12774, commit 171527522)"
+ }
+}

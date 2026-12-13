@@ -114,3 +114,10 @@ keys/
 
 # Halo Competition: raw agent sessions stay out of git; the manifest says where the redacted archive goes
 /trajectories/
+
+# eval guardrail outputs (memory-agent/guardrails); the checkpoint-analysis figures are kept
+memory-agent/reports/*
+!memory-agent/reports/interp/
+!memory-agent/reports/regress/
+!memory-agent/reports/contamination/
+memory-agent/reports/regress/runs/

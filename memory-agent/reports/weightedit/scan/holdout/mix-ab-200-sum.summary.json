@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "name": "mix-ab-200-sum",
+  "deltas": [
+   {
+    "adapter": "sft-v2",
+    "scale": 1.0
+   },
+   {
+    "adapter": "grpo-a-200",
+    "scale": 1.0
+   },
+   {
+    "adapter": "grpo-b-200",
+    "scale": 1.0
+   }
+  ],
+  "steer": [],
+  "note": "task-vector addition of both RL branches at 200"
+ },
+ "proxy": 0.786935473600222,
+ "kinds": {
+  "probe_search": 0.8688587892633917,
+  "session_forget": 0.8739621500298294,
+  "session_noforget": 0.8468978609769089,
+  "final_answer": 0.5580230941307579
+ },
+ "counts": {
+  "probe_search": 462,
+  "session_forget": 30,
+  "session_noforget": 90,
+  "final_answer": 345
+ },
+ "categories": {
+  "final_answer/abstain": 0.9669941734972324,
+  "final_answer/forget": 0.7567934226978874,
+  "final_answer/proactive": 0.0045270247466760215,
+  "final_answer/recall": 0.6215116881420215,
+  "final_answer/update": 0.2674949667128222,
+  "probe_search/abstain": 0.952944480531049,
+  "probe_search/forget": 0.42139806041393374,
+  "probe_search/proactive": 0.8943219041919002,
+  "probe_search/recall": 0.9097969538982128,
+  "probe_search/update": 0.9759539976238162
+ },
+ "sources": {
+  "base": 0.6837684004861049,
+  "grpo-b-300": 0.7856259120864152,
+  "sft-v2": 0.7842315777304414
+ }
+}

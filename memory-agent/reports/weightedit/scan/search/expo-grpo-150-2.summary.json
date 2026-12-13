@@ -1,0 +1,47 @@
+{
+ "spec": {
+  "name": "expo-grpo-150-2",
+  "deltas": [
+   {
+    "adapter": "sft-v2",
+    "scale": 1.0
+   },
+   {
+    "adapter": "grpo-150",
+    "scale": 2.0
+   }
+  ],
+  "steer": [],
+  "note": "ExPO from checkpoint 150, lambda 2"
+ },
+ "proxy": 0.7616248893089547,
+ "kinds": {
+  "probe_search": 0.8391505750057365,
+  "session_forget": 0.8451572036560842,
+  "session_noforget": 0.8503606197214876,
+  "final_answer": 0.5118311588525103
+ },
+ "counts": {
+  "probe_search": 447,
+  "session_forget": 33,
+  "session_noforget": 90,
+  "final_answer": 325
+ },
+ "categories": {
+  "final_answer/abstain": 0.9786911988206682,
+  "final_answer/forget": 0.6661854503424979,
+  "final_answer/proactive": 0.04864368480746157,
+  "final_answer/recall": 0.5555452026824573,
+  "final_answer/update": 0.3100204785037319,
+  "probe_search/abstain": 0.940821695850325,
+  "probe_search/forget": 0.4392045871832548,
+  "probe_search/proactive": 0.7948967701708127,
+  "probe_search/recall": 0.8890224581145544,
+  "probe_search/update": 0.9497980716127052
+ },
+ "sources": {
+  "base": 0.6606569602416705,
+  "grpo-b-300": 0.7597787383356832,
+  "sft-v2": 0.744408826000546
+ }
+}

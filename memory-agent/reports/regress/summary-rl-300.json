@@ -1,0 +1,104 @@
+{
+ "name": "rl-300",
+ "model": "/mnt/halo/outputs/grpo-ab-b/merged-300",
+ "limit": null,
+ "settings": {
+  "temperature": 0.0,
+  "max_tokens": 1024,
+  "seed": 0,
+  "ifeval_max_tokens": "lm-eval default (1280)"
+ },
+ "skills": {
+  "ifeval": {
+   "n": 541,
+   "score": 0.789279112754159,
+   "parse_failures": 0,
+   "truncated": 0,
+   "prompt_level_strict_acc": 0.789279112754159,
+   "inst_level_strict_acc": 0.854916067146283,
+   "prompt_level_loose_acc": 0.8299445471349353,
+   "inst_level_loose_acc": 0.8812949640287769,
+   "seconds": 61
+  },
+  "gsm8k": {
+   "n": 500,
+   "score": 0.934,
+   "parse_failures": 0,
+   "truncated": 15,
+   "seconds": 23
+  },
+  "mmlu": {
+   "n": 1140,
+   "score": 0.7517543859649123,
+   "parse_failures": 2,
+   "truncated": 5,
+   "seconds": 8
+  },
+  "bfcl": {
+   "n": 600,
+   "score": 0.9683333333333334,
+   "parse_failures": 0,
+   "truncated": 0,
+   "reasons": {
+    "missing_optional": 2,
+    "ok": 581,
+    "wrong_function": 2,
+    "wrong_value": 15
+   },
+   "call_in_text": 0,
+   "score_simple": 0.9725,
+   "score_multiple": 0.96,
+   "seconds": 6
+  }
+ },
+ "data": {
+  "gsm8k": {
+   "n": 500,
+   "sha256": "0230bcd678e98df2d1bcaa497e2e809dedb979cfbc559b504cd5c1fbbe34f4d1",
+   "sources": [
+    {
+     "repo": "openai/gsm8k",
+     "file": "main/test-00000-of-00001.parquet",
+     "revision": "740312add88f781978c0658806c59bc2815b9866"
+    }
+   ]
+  },
+  "mmlu": {
+   "n": 1140,
+   "sha256": "80fd9e0fd819791b5a0d1033be62216628705a5ed0287114c1da11449e71ff0f",
+   "sources": [
+    {
+     "repo": "cais/mmlu",
+     "file": "all/test-00000-of-00001.parquet",
+     "revision": "c30699e8356da336a370243923dbaf21066bb9fe"
+    }
+   ]
+  },
+  "bfcl": {
+   "n": 600,
+   "sha256": "2be78620fcd5920d667390855e1999e8f9b82c7384cb089f9185683b8d377529",
+   "sources": [
+    {
+     "repo": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+     "file": "BFCL_v3_simple.json",
+     "revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda"
+    },
+    {
+     "repo": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+     "file": "possible_answer/BFCL_v3_simple.json",
+     "revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda"
+    },
+    {
+     "repo": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+     "file": "BFCL_v3_multiple.json",
+     "revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda"
+    },
+    {
+     "repo": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+     "file": "possible_answer/BFCL_v3_multiple.json",
+     "revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda"
+    }
+   ]
+  }
+ }
+}

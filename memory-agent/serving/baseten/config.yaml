@@ -1,0 +1,27 @@
+# Truss for the demo's trained model on Baseten: vLLM's OpenAI server with Qwen's hermes tool
+# parser and the model's own chat template, the flags the Modal eval served it with.
+# To serve another checkpoint (SFT v2, the RL model), change MODEL_REPO and `truss push` again.
+model_name: memory-agent-qwen3-4b
+base_image:
+  image: vllm/vllm-openai:v0.32.0  # the vLLM version of the Modal training and eval runs
+environment_variables:
+  MODEL_REPO: Sajjadur/memory-agent-qwen3-4b-sft-v1  # private HF repo (../push_weights.py)
+  SERVED_NAME: memory-agent
+  VLLM_ENFORCE_STRICT_TOOL_CALLING: "0"  # as in Halo's vLLM image: sampling stays off any grammar
+docker_server:
+  start_command: >-
+    sh -c 'HF_TOKEN="$(cat /secrets/hf_access_token)" exec vllm serve "$MODEL_REPO"
+    --served-model-name "$SERVED_NAME" --host 0.0.0.0 --port 8000 --dtype bfloat16
+    --max-model-len 16384 --gpu-memory-utilization 0.90 --enable-prefix-caching
+    --enable-auto-tool-choice --tool-call-parser hermes'
+  server_port: 8000
+  predict_endpoint: /v1/chat/completions
+  readiness_endpoint: /health
+  liveness_endpoint: /health
+resources:
+  accelerator: L4  # $0.85/h on this workspace (Dec 5); 24 GB holds 4B in bf16 plus a 16k KV cache
+  use_gpu: true
+runtime:
+  predict_concurrency: 32
+secrets:
+  hf_access_token: null  # set in Baseten's Secrets page, never in the repo

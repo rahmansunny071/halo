@@ -23,23 +23,23 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-hf"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: [modal, nebius, openrouter, firecrawl, lovable, white-circle, baseten]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Qwen3-4B-Memento: a 4B memory agent trained with SFT and multi-turn GRPO to save, update, forget and recall notes"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Qwen3-4B-Memento is Qwen3-4B-Instruct-2507 post-trained with Halo to keep a long-term memory through five tools (memory_save, memory_update, memory_forget, memory_search, profile_write) across many chat sessions, then answer later questions from it: recall, updated facts, deletions, proactive constraints and abstaining when it was never told. Stage 1 is LoRA SFT on teacher trajectories from gpt-oss-120b and Mistral Large 3 plus 14% self-distilled general rows; stage 2 is 75 steps of multi-turn GRPO in a Halo environment (memory-agent/memory_agent/halo_env.py) with a per-category reward from code checks and an OpenRouter judge. The evaluator (memory-agent/) scores MemScore on 300 held-out episodes built from ConvoMem with template nuances; the trained model and the base use the same harness (the final memory tools and system prompt)."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "2e91de0e3aab1387d608845ecc3ec119c7924775"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -54,11 +54,16 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  # The training run (organizers, Dec 7: run.command = the training run, eval_command = the eval): the final
+  # stage, 75 GRPO steps from the public SFT model on the public rl-v2 data. --bucket is your own HF bucket for
+  # the outputs; the reward judge reads OPENROUTER_API_KEY from your environment. Without --submit it only
+  # prints the hf jobs commands. As run, the 75 steps were three jobs (smoke to step 5, resumed to 50, then
+  # to 75) from the same SFT merge, with the same data (byte-identical files, sha256 3da0f7b4... for rl-v2).
+  command: "cd memory-agent && python hfjobs/launch.py grpo --flavor h200 --hours 3.5 --bucket hf://buckets/<you>/<bucket> --dataset hf://datasets/Sajjadur/memento-train/rl-v2 --model Sajjadur/Qwen3-4B-Memento-SFT --config grpo/grpo-rl-v2.yaml --judge-key OPENROUTER_API_KEY --max-steps 75 --submit"
+  config: "memory-agent/grpo/grpo-rl-v2.yaml"
+  gpus: 2           # vLLM rollouts on one H200, the trainer on the other
+  hardware: "H200"
+  minutes: 189      # GRPO steps 1-75 in all: smoke ~17 min + steps 6-50 ~110 min + steps 51-75 ~62 min (HF Jobs)
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +73,25 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  # Headline: judged MemScore (matches the writeup). Test split, 300 episodes, the final memory tools and system
+  # prompt, 3 seeds: Qwen3-4B-Memento judged 72.4 (72.6 / 72.2 / 72.4), code-only 78.3 (78.7 / 78.1 / 78.2). Base
+  # Qwen3-4B-Instruct-2507 on the same setting (scored Dec 7, results/evals/eval-base-lv2-test3): judged 39.6
+  # (39.3 / 39.5 / 40.1), code-only 42.6. On the ORIGINAL setting (the original memory search and an earlier
+  # system prompt) base was judged 30.6, code-only 32.2.
+  metric: "judged MemScore (end-to-end)"
+  unit: "points (0-100)"
+  baseline: 39.6    # base Qwen3-4B-Instruct-2507, same harness and setting, mean of 3 seeds
+  value: 72.4       # Qwen3-4B-Memento, mean of 3 seeds
+  repeats: 3        # how many times you measured each side. At least 3.
+  seed: 42          # training seed (Halo's TrainingArguments default; neither config sets one); eval seeds 0, 1, 2
+  conditions: "eval: memory-agent/run_eval.sh, test split (300 episodes, 1,482 probes), the final memory search and system prompt (run_eval.sh defaults), temperature 0, max 1,024 tokens per reply, vLLM 0.32.0 with --max-model-len 32768, judge typesafe/jev-1.14 on OpenRouter for judged MemScore"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "judged MemScore, test split, 3 seeds", baseline: 39.6, value: 72.4}
+    - {label: "code-only MemScore, test split, 3 seeds", baseline: 42.6, value: 78.3}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,16 +114,28 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "Sajjadur/Qwen3-4B-Memento"   # merged weights after 75 GRPO steps (8.06 GB), public since Dec 13 (https://huggingface.co/Sajjadur/Qwen3-4B-Memento). HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  recipe: "memory-agent/sft/sft-memory-v3.yaml, then memory-agent/grpo/grpo-rl-v2.yaml"   # path of the Halo config you trained with
+  # From memory-agent/, on HF Jobs (1x H200 for SFT, 2x H200 for GRPO), public data only. Stage 1 trains the
+  # SFT adapter (merged and published as Sajjadur/Qwen3-4B-Memento-SFT); stage 2 is 75 GRPO steps from that
+  # public merge; stage 3 merges the step-75 adapter with Halo's merge script (<grpo-run> is the memgrpo-*
+  # name launch.py prints). The data files are byte-identical to the ones trained on (sha256 409ba20f... for
+  # sft-v3, 3da0f7b4... for rl-v2). As run, the merges ran on Modal (modal/train.py::merge) and GRPO was three
+  # resumed jobs.
+  command: "python hfjobs/launch.py sft --flavor h200 --hours 1.5 --bucket hf://buckets/<you>/<bucket> --config sft/sft-memory-v3.yaml --data hf://datasets/Sajjadur/memento-train/sft-v3 --submit && python hfjobs/launch.py grpo --flavor h200 --hours 3.5 --bucket hf://buckets/<you>/<bucket> --dataset hf://datasets/Sajjadur/memento-train/rl-v2 --model Sajjadur/Qwen3-4B-Memento-SFT --config grpo/grpo-rl-v2.yaml --judge-key OPENROUTER_API_KEY --max-steps 75 --submit && hf jobs run --flavor h200 --timeout 40m --secrets HF_TOKEN -v hf://buckets/<you>/<bucket>:/outputs public.ecr.aws/whitecircle/halo:hopper-1.3.0 -- bash -lc 'cd /workspace && python scripts/after_training/merge_peft_adapters.py --adapter_dir /outputs/<grpo-run>/checkpoint-75 --output_dir /outputs/<grpo-run>/merged-75'"
+  dataset: "Sajjadur/memento-train"   # configs sft-v3 (the 12,860 SFT rows) and rl-v2 (the 400-episode GRPO pool). public since Dec 13 (https://huggingface.co/datasets/Sajjadur/memento-train); CC-BY-NC-4.0 (from ConvoMem). Where your FULL training dataset is, on HuggingFace
+  dataset_code: "memory-agent/memory_agent/data/build.py, memory-agent/sft/v3/build.py, memory-agent/grpo/build_rl.py"   # path of the code that generated it
+  generated_with:
+    - "Nebius Token Factory: openai/gpt-oss-120b"        # teacher trajectories (8,104 SFT rows) and episode rewording
+    - "Mistral: mistral-large-2512"                      # Mistral Large 3 on the Mistral API credit: teacher second tries on hard episodes, 2,934 of the 12,860 SFT rows (461 episodes)
+    - "local (MLX): Qwen/Qwen3-4B-Instruct-2507"         # self-distilled general rows (14% of SFT)
+  # models that generated the data, each as "<service>: <model>"
+  # Judged MemScore when OPENROUTER_API_KEY is set (auto), code-only with a notice otherwise. --judge on|off forces it.
+  # Fresh items: python -m memory_agent.data.fresh --n 100 --seed <new> (memory-agent/, `data` extra).
+  eval_command: "bash memory-agent/run_eval.sh --model <hf id> --seed <n> --judge auto"   # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "Sajjadur/convomem-memops"   # episodes_test.jsonl (300 episodes) + episodes_dev.jsonl; TEST_DATASET_REPO in run_eval.sh. Public since Dec 13 (https://huggingface.co/datasets/Sajjadur/convomem-memops); run_eval.sh --dry-run downloads it with no token. Where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  post: "https://x.com/subZero_saj/status/2132230341553496226"   # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -120,8 +144,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Nebius Token Factory (gpt-oss-120b): teacher data, 8,104 of 12,860 training rows, test-set rewording and outside-benchmark forget probes, $96.59 of $100; Tavily is the demo's fallback web search. Firecrawl: real recipes and class schedules for the proactive probes in training and test data, and the demo's first web search, 2,341 of 11,400 credits. OpenRouter: the judge inside the GRPO reward and in judged MemScore for every model, cached, under $2 of $15. Modal: first SFT runs, GRPO to step 300 with the reward comparison, every 3-seed evaluation, the general-skills check and the open-model baselines, on H100 and 2x H200, $227 of $230. Lovable: the live demo (chat, live memory panel, memory-first web search, no sign-in) and its server routes, published Dec 12, paid personally. White Circle: the demo's live safety layer; every message, reply and note to save is checked, personal data and secrets redacted, jailbreaks and harmful requests blocked; $52 of $500 so far, demo capped at $400. Baseten: Baseten Model APIs served GLM 5.4, a ~750B open model, for our 3-seed baseline evaluations; the full $100 credit went to baseline runs, about $69 of it on GLM 5.4. Disclosure only: Hugging Face (HF Jobs training $42, outside evals, Hub, demo endpoint), Mistral (Mistral Large 3 teacher, 2,934 rows), OpenAI and Meta (baselines). Details: SUBMISSION.md, Platforms used."
+  url: "https://memento-agent.lovable.app/"
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -138,7 +162,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -148,18 +172,18 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+trajectories: ["https://huggingface.co/datasets/Sajjadur/Qwen3-4B-Memento-trajectories"]        # trufflehog-scanned, redacted Claude Code session logs (trajectories.tar.gz, 15.8 MB)
+builds_on: ["ConvoMem (arXiv:2511.10523, https://arxiv.org/abs/2511.10523): the conversations and questions the episodes are built from", "Qwen/Qwen3-4B-Instruct-2507: the base model"]       # anyone else's published work you reused. You only get credit for what you add on top.
+writeup: "https://huggingface.co/spaces/Sajjadur/Qwen3-4B-Memento"         # the writeup, a static HF Space
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+agents: [{name: "Claude Code", model: "Claude Opus 5.5"}]           # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "eval_command needs a GPU for vLLM and downloads model2vec into a scratch folder when the image lacks it (for the memory search). The judge reads OPENROUTER_API_KEY from the environment; no key is committed. Without it, run_eval.sh reports code-only MemScore and says so. Fallback model if Qwen3-4B-Memento cannot be used: Sajjadur/Qwen3-4B-Memento-SFT (the SFT stage, judged 71.4 over 3 seeds on the same setting). The RL reward used the same OpenRouter judge (typesafe/jev-1.14), capped at $0.50 a run. Generalization, not part of eval_command: run_eval.sh --suite external scores LongMemEval-100 and LoCoMo-10 plus their forget slices with the same harness (SUBMISSION.md, Generalization)."           # free form: anything else the judges should know
+limitations: "Qwen3-4B-Memento needs the harness it was trained with (its memory search and system prompt). Fresh items from memory_agent.data.fresh keep template wording: the published test split was reworded by gpt-oss-120b, a paid call. GRPO gained +0.95 judged over Qwen3-4B-Memento-SFT (paired bootstrap CI [-0.29, +2.17]), inside seed noise. General skills vs the base: IFEval -1.1, GSM8K +1.6, MMLU +0.2, BFCL +0.7."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "Qwen/Qwen3-4B-Instruct-2507"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}

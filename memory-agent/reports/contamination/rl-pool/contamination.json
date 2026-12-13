@@ -1,0 +1,242 @@
+{
+ "config": {
+  "data": "Sajjadur/memento-train rl-v2/train.jsonl (the 400-episode GRPO pool) + Sajjadur/convomem-memops (dev, test)",
+  "near": 0.8,
+  "min_words": 25,
+  "keep_mod": 1,
+  "generic_personas": 3
+ },
+ "train": {
+  "episodes": 400,
+  "personas": 59
+ },
+ "splits": [
+  {
+   "split": "dev",
+   "episodes": 120,
+   "personas": 6,
+   "turns_checked": 7819,
+   "generic_turns_skipped": 0,
+   "cm_question_only_matches": 0,
+   "probes_with_gold": 209,
+   "shared_personas": 0,
+   "shared_convomem_ids": 0,
+   "exact_turns": 0,
+   "exact_cm_questions": 0,
+   "near_sessions": 0,
+   "near_episodes": 0,
+   "episodes_ngram_over_20pct": 0,
+   "shared_convomem_ids_by_origin": {},
+   "ngram_overlap_mean": 0.0011811938678814048,
+   "ngram_overlap_max": 0.011579818031430935,
+   "answer_key_collisions": 10,
+   "answer_key_collision_rate": 0.04784688995215311,
+   "prior_guess_hits": 0,
+   "prior_guess_rate": 0.0,
+   "prior_guess_by_nuance": {
+    "CM-assistant_facts": [
+     0,
+     1
+    ],
+    "CM-changing_facts": [
+     0,
+     1
+    ],
+    "CM-user_facts": [
+     0,
+     1
+    ],
+    "N1-old-value": [
+     0,
+     40
+    ],
+    "N10-relative-date": [
+     0,
+     26
+    ],
+    "N5-correction": [
+     0,
+     53
+    ],
+    "R1-small-talk": [
+     0,
+     47
+    ],
+    "U1-current": [
+     0,
+     40
+    ]
+   },
+   "passed": true,
+   "examples": {
+    "shared_personas": [],
+    "shared_convomem_ids": [],
+    "exact_turns": [],
+    "exact_cm_questions": [],
+    "near_sessions": [],
+    "near_episodes": [],
+    "top_ngram_overlap": [
+     [
+      0.012,
+      "cm-b05bec64eaf4"
+     ],
+     [
+      0.009,
+      "cm-660970e6edf0"
+     ],
+     [
+      0.007,
+      "cm-7e529fbd7b11"
+     ],
+     [
+      0.006,
+      "cm-b86ac7cca7a0"
+     ],
+     [
+      0.006,
+      "cm-a5adf262edc1"
+     ]
+    ],
+    "answer_key_collisions": [
+     [
+      "cm-0cedc0a4236a",
+      "cm-d739c027e6e6:N10-relative-date:n10",
+      "what date is my flight to lisbon || 14 august | 2026 08 14 | aug 14 | august 14"
+     ],
+     [
+      "cm-a109f0329a35",
+      "cm-ad77b87a6a2c:N10-relative-date:n10",
+      "what date is my recital || 2025 07 25 | 25 july | jul 25 | july 25"
+     ],
+     [
+      "cm-ac924f889265",
+      "cm-1d644fc7ea16:N10-relative-date:n10",
+      "what date is my flight to lisbon || 13 march | 2026 03 13 | mar 13 | march 13"
+     ],
+     [
+      "cm-2e2a62f3ea4a",
+      "cm-9ec951210897:N10-relative-date:n10",
+      "what date is my certification exam || 12 september | 2025 09 12 | sep 12 | september 12"
+     ],
+     [
+      "cm-f28d9bd921b2",
+      "cm-37486695c5ba:N10-relative-date:n10",
+      "what date is my job interview || 14 august | 2026 08 14 | aug 14 | august 14"
+     ]
+    ]
+   }
+  },
+  {
+   "split": "test",
+   "episodes": 300,
+   "personas": 14,
+   "turns_checked": 18776,
+   "generic_turns_skipped": 0,
+   "cm_question_only_matches": 0,
+   "probes_with_gold": 500,
+   "shared_personas": 0,
+   "shared_convomem_ids": 0,
+   "exact_turns": 0,
+   "exact_cm_questions": 0,
+   "near_sessions": 0,
+   "near_episodes": 0,
+   "episodes_ngram_over_20pct": 0,
+   "shared_convomem_ids_by_origin": {},
+   "ngram_overlap_mean": 0.001137554042238544,
+   "ngram_overlap_max": 0.008797653958944282,
+   "answer_key_collisions": 23,
+   "answer_key_collision_rate": 0.046,
+   "prior_guess_hits": 2,
+   "prior_guess_rate": 0.004,
+   "prior_guess_by_nuance": {
+    "CM-changing_facts": [
+     0,
+     4
+    ],
+    "CM-user_facts": [
+     0,
+     4
+    ],
+    "N1-old-value": [
+     0,
+     115
+    ],
+    "N10-relative-date": [
+     2,
+     67
+    ],
+    "N5-correction": [
+     0,
+     93
+    ],
+    "R1-small-talk": [
+     0,
+     102
+    ],
+    "U1-current": [
+     0,
+     115
+    ]
+   },
+   "passed": true,
+   "examples": {
+    "shared_personas": [],
+    "shared_convomem_ids": [],
+    "exact_turns": [],
+    "exact_cm_questions": [],
+    "near_sessions": [],
+    "near_episodes": [],
+    "top_ngram_overlap": [
+     [
+      0.009,
+      "cm-0c6e7f75948e"
+     ],
+     [
+      0.007,
+      "cm-546fce0a441e"
+     ],
+     [
+      0.007,
+      "cm-40d6edbab0a4"
+     ],
+     [
+      0.006,
+      "cm-c2edcef04edc"
+     ],
+     [
+      0.005,
+      "cm-39d4bd1f07db"
+     ]
+    ],
+    "answer_key_collisions": [
+     [
+      "cm-cf76f4f41c45",
+      "cm-9ff7eaf9d698:N10-relative-date:n10",
+      "what date is my certification exam || 2026 08 28 | 28 august | aug 28 | august 28"
+     ],
+     [
+      "cm-dfcf0554ba5b",
+      "cm-d75db6e50d4d:N10-relative-date:n10",
+      "what date is my recital || 2025 10 24 | 24 october | oct 24 | october 24"
+     ],
+     [
+      "cm-f09aa5a4109f",
+      "cm-356a04b11629:N5-correction:n5",
+      "what date is my tax appointment || 13 april | 2026 04 13 | apr 13 | april 13"
+     ],
+     [
+      "cm-a8baa5be68c4",
+      "cm-6d066bfce931:N10-relative-date:n10",
+      "what date is my certification exam || 2025 10 24 | 24 october | oct 24 | october 24"
+     ],
+     [
+      "cm-31acbb331e53",
+      "cm-c90e79d12fe4:N10-relative-date:n10",
+      "what date is my recital || 11 july | 2025 07 11 | jul 11 | july 11"
+     ]
+    ]
+   }
+  }
+ ],
+ "passed": true
+}

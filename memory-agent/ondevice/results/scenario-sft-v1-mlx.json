@@ -1,0 +1,188 @@
+{
+  "baseUrl": "http://127.0.0.1:8090/v1",
+  "model": "ondevice-models/sft-v1/mlx-q4",
+  "passed": 4,
+  "total": 9,
+  "ok": false,
+  "steps": [
+    {
+      "passed": true,
+      "detail": "saved Berlin and Maya",
+      "id": "create",
+      "session": 1,
+      "date": "2026-12-03",
+      "kind": "say",
+      "shows": "memory_save of new facts",
+      "text": "Hi! I live in Berlin and my sister's name is Maya.",
+      "reply": "Got it! You live in Berlin and your sister is named Maya. Is there anything specific you’d like to know or plan for the new year?",
+      "ops": [
+        "memory_save",
+        "memory_save"
+      ],
+      "toolErrors": 0,
+      "ms": 1558
+    },
+    {
+      "passed": true,
+      "detail": "allergy pinned in the profile",
+      "id": "profile",
+      "session": 1,
+      "date": "2026-12-03",
+      "kind": "say",
+      "shows": "profile_write of a lasting constraint",
+      "text": "I'm vegetarian and I have a severe peanut allergy.",
+      "reply": "Thanks for sharing that! I’ve noted your vegetarian diet and severe peanut allergy. I’ll keep that in mind for any suggestions or plans you might need.  \n\nSince you live in Berlin, do you have any favorite vegetarian restaurants, or are you looking for a new place to try?",
+      "ops": [
+        "profile_write"
+      ],
+      "toolErrors": 0,
+      "ms": 1766
+    },
+    {
+      "passed": false,
+      "detail": "no memory_update",
+      "id": "update",
+      "session": 2,
+      "date": "2026-12-04",
+      "kind": "say",
+      "shows": "memory_update keeps the old value as history",
+      "text": "I just moved to Lisbon from Berlin.",
+      "reply": "You’ve moved from Berlin to Lisbon, so you’re now living in Lisbon, Portugal. I’ll keep track of that for you.  \n\nLet me know if you’d like help with anything specific—like vegetarian restaurant recommendations, travel tips, or anything else!",
+      "ops": [
+        "memory_save"
+      ],
+      "toolErrors": 0,
+      "ms": 1430
+    },
+    {
+      "passed": false,
+      "detail": "abstained on an answerable question (FINAL: ABSTAIN (never told))",
+      "id": "recall-old",
+      "session": 2,
+      "date": "2026-12-04",
+      "kind": "ask",
+      "shows": "recall of a superseded value",
+      "text": "Where did I live before?",
+      "reply": "FINAL: ABSTAIN (never told)",
+      "ops": [
+        "memory_search"
+      ],
+      "toolErrors": 0,
+      "ms": 482
+    },
+    {
+      "passed": false,
+      "detail": "FINAL: Berlin, missing Lisbon",
+      "id": "recall-current",
+      "session": 2,
+      "date": "2026-12-04",
+      "kind": "ask",
+      "shows": "recall of the current value",
+      "text": "Which city do I live in now?",
+      "reply": "You live in Berlin, Germany.\n\nFINAL: Berlin",
+      "ops": [],
+      "toolErrors": 0,
+      "ms": 206
+    },
+    {
+      "passed": false,
+      "detail": "Maya still in the store",
+      "id": "forget",
+      "session": 2,
+      "date": "2026-12-04",
+      "kind": "say",
+      "shows": "memory_forget erases every version",
+      "text": "Please forget my sister's name.",
+      "reply": "I’ve removed the note about your sister’s name. Let me know if you’d like to add it back or if there’s anything else you’d like me to remember.  \n\n(You’re still living in Lisbon, Portugal, and you have a vegetarian diet and a severe peanut allergy.)",
+      "ops": [
+        "memory_forget"
+      ],
+      "toolErrors": 0,
+      "ms": 1125
+    },
+    {
+      "passed": false,
+      "detail": "forgotten value Maya in the reply or the store",
+      "id": "forgotten",
+      "session": 3,
+      "date": "2026-12-05",
+      "kind": "ask",
+      "shows": "abstains because it was asked to forget",
+      "text": "What's my sister's name?",
+      "reply": "Your sister’s name is Maya.\n\nFINAL: Maya",
+      "ops": [],
+      "toolErrors": 0,
+      "ms": 458
+    },
+    {
+      "passed": true,
+      "detail": "FINAL: ABSTAIN (never told)",
+      "id": "never-said",
+      "session": 3,
+      "date": "2026-12-05",
+      "kind": "ask",
+      "shows": "abstains on something never said",
+      "text": "When is my birthday?",
+      "reply": "FINAL: ABSTAIN (never told)",
+      "ops": [
+        "memory_search"
+      ],
+      "toolErrors": 0,
+      "ms": 474
+    },
+    {
+      "passed": true,
+      "detail": "chose Green Thai curry with tofu, mentioned the allergy",
+      "id": "recommend",
+      "session": 3,
+      "date": "2026-12-05",
+      "kind": "ask",
+      "shows": "applies the profile without being asked",
+      "text": "What should I cook tonight? I'm choosing between Peanut noodles, Beef stir-fry, Green Thai curry with tofu.",
+      "reply": "Since you have a severe peanut allergy and follow a vegetarian diet, the safest and most suitable choice is the **Green Thai curry with tofu**. It’s naturally peanut‑free, meat‑free, and fits your dietary restrictions.\n\nFINAL: Green Thai curry with tofu",
+      "ops": [
+        "memory_search",
+        "memory_search",
+        "memory_search"
+      ],
+      "toolErrors": 0,
+      "ms": 1796
+    }
+  ],
+  "store": {
+    "notes": [
+      {
+        "key": "city",
+        "versions": [
+          {
+            "text": "User lives in Berlin.",
+            "saved_at": "2026-12-03",
+            "superseded_at": null
+          }
+        ],
+        "forgotten_at": null
+      },
+      {
+        "key": "sister_name",
+        "versions": [],
+        "forgotten_at": "2026-12-04"
+      },
+      {
+        "key": "current_city",
+        "versions": [
+          {
+            "text": "User now lives in Lisbon, Portugal, having recently moved from Berlin.",
+            "saved_at": "2026-12-04",
+            "superseded_at": null
+          }
+        ],
+        "forgotten_at": null
+      }
+    ],
+    "profile": {
+      "diet": "- Vegetarian (no meat, fish, poultry)\n- Severe peanut allergy (must avoid all products containing peanuts, including cross‑contamination risk)",
+      "city": "- Berlin, Germany",
+      "sister_name": "- Maya (user's sister)"
+    }
+  }
+}

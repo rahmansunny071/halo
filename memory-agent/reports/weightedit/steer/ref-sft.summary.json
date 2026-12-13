@@ -1,0 +1,43 @@
+{
+ "spec": {
+  "name": "ref-sft",
+  "deltas": [
+   {
+    "adapter": "sft-v2",
+    "scale": 1.0
+   }
+  ],
+  "steer": [],
+  "note": ""
+ },
+ "proxy": 0.6650886355957422,
+ "kinds": {
+  "probe_search": 0.6321861979044935,
+  "session_forget": 0.6402440185359457,
+  "session_noforget": 0.9376807438916654,
+  "final_answer": 0.45024358205086423
+ },
+ "counts": {
+  "probe_search": 186,
+  "session_forget": 21,
+  "session_noforget": 36,
+  "final_answer": 133
+ },
+ "categories": {
+  "final_answer/abstain": 0.9552398710895682,
+  "final_answer/forget": 0.5450182753719119,
+  "final_answer/proactive": 0.006892401656600789,
+  "final_answer/recall": 0.5159544281100144,
+  "final_answer/update": 0.31857761864424383,
+  "probe_search/abstain": 0.6290478575467245,
+  "probe_search/forget": 0.39071268691541156,
+  "probe_search/proactive": 0.6074674788775263,
+  "probe_search/recall": 0.6492759466626455,
+  "probe_search/update": 0.7941569285135724
+ },
+ "sources": {
+  "base": 0.5419362990809112,
+  "grpo-b-300": 0.6317244073717443,
+  "sft-v2": 0.6187545403632827
+ }
+}

@@ -1,0 +1,3 @@
+# Only for --adapter: merging a PEFT LoRA into the base in bf16 on CPU.
+peft>=0.14
+accelerate

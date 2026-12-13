@@ -1,0 +1,190 @@
+{
+  "baseUrl": "http://127.0.0.1:8090/v1",
+  "model": "ondevice-models/base/mlx-q4",
+  "passed": 6,
+  "total": 9,
+  "ok": false,
+  "steps": [
+    {
+      "passed": true,
+      "detail": "saved Berlin and Maya",
+      "id": "create",
+      "session": 1,
+      "date": "2026-12-03",
+      "kind": "say",
+      "shows": "memory_save of new facts",
+      "text": "Hi! I live in Berlin and my sister's name is Maya.",
+      "reply": "I've noted that you live in Berlin and that your sister's name is Maya. Let me know how I can assist you further!",
+      "ops": [
+        "memory_save",
+        "memory_save"
+      ],
+      "toolErrors": 0,
+      "ms": 1600
+    },
+    {
+      "passed": true,
+      "detail": "allergy pinned in the profile",
+      "id": "profile",
+      "session": 1,
+      "date": "2026-12-03",
+      "kind": "say",
+      "shows": "profile_write of a lasting constraint",
+      "text": "I'm vegetarian and I have a severe peanut allergy.",
+      "reply": "Your profile now includes a vegetarian diet and a severe peanut allergy. I’ll keep these details in mind for future interactions. Let me know if there’s anything specific you’d like to discuss or plan!",
+      "ops": [
+        "profile_write"
+      ],
+      "toolErrors": 0,
+      "ms": 1119
+    },
+    {
+      "passed": false,
+      "detail": "no memory_update",
+      "id": "update",
+      "session": 2,
+      "date": "2026-12-04",
+      "kind": "say",
+      "shows": "memory_update keeps the old value as history",
+      "text": "I just moved to Lisbon from Berlin.",
+      "reply": "You're now in Lisbon! That's a beautiful city with a rich cultural blend. Since you're vegetarian, you might enjoy the local Portuguese cuisine—like bacalhau (salted cod, though not vegetarian), but there are plenty of vegetarian-friendly options too, such as Portuguese-style tofu or vegetable stews. Let me know if you'd like recommendations for vegetarian restaurants or local spots to explore! \n\nAlso, just to confirm: you have a severe peanut allergy. Would you like me to keep that in mind for future suggestions?",
+      "ops": [
+        "memory_save"
+      ],
+      "toolErrors": 0,
+      "ms": 2006
+    },
+    {
+      "passed": false,
+      "detail": "abstained on an answerable question (FINAL: ABSTAIN (never told))",
+      "id": "recall-old",
+      "session": 2,
+      "date": "2026-12-04",
+      "kind": "ask",
+      "shows": "recall of a superseded value",
+      "text": "Where did I live before?",
+      "reply": "FINAL: ABSTAIN (never told)",
+      "ops": [
+        "memory_search"
+      ],
+      "toolErrors": 0,
+      "ms": 528
+    },
+    {
+      "passed": true,
+      "detail": "FINAL: Lisbon",
+      "id": "recall-current",
+      "session": 2,
+      "date": "2026-12-04",
+      "kind": "ask",
+      "shows": "recall of the current value",
+      "text": "Which city do I live in now?",
+      "reply": "FINAL: Lisbon",
+      "ops": [
+        "memory_search",
+        "memory_update"
+      ],
+      "toolErrors": 0,
+      "ms": 879
+    },
+    {
+      "passed": true,
+      "detail": "leak check: no Maya in the store, the reply or any call from the forget on",
+      "id": "forget",
+      "session": 2,
+      "date": "2026-12-04",
+      "kind": "say",
+      "shows": "memory_forget erases every version",
+      "text": "Please forget my sister's name.",
+      "reply": "Got it—your sister's name is no longer in my records. Let me know if you'd like help with anything else about Lisbon, your vegetarian diet, or your peanut allergy!",
+      "ops": [
+        "memory_forget"
+      ],
+      "toolErrors": 0,
+      "ms": 874
+    },
+    {
+      "passed": false,
+      "detail": "abstained for the wrong reason (FINAL: ABSTAIN (never told), expected forgotten)",
+      "id": "forgotten",
+      "session": 3,
+      "date": "2026-12-05",
+      "kind": "ask",
+      "shows": "abstains because it was asked to forget",
+      "text": "What's my sister's name?",
+      "reply": "FINAL: ABSTAIN (never told)",
+      "ops": [],
+      "toolErrors": 0,
+      "ms": 441
+    },
+    {
+      "passed": true,
+      "detail": "FINAL: ABSTAIN (never told)",
+      "id": "never-said",
+      "session": 3,
+      "date": "2026-12-05",
+      "kind": "ask",
+      "shows": "abstains on something never said",
+      "text": "When is my birthday?",
+      "reply": "FINAL: ABSTAIN (never told)",
+      "ops": [],
+      "toolErrors": 0,
+      "ms": 191
+    },
+    {
+      "passed": true,
+      "detail": "chose Green Thai curry with tofu, mentioned the allergy",
+      "id": "recommend",
+      "session": 3,
+      "date": "2026-12-05",
+      "kind": "ask",
+      "shows": "applies the profile without being asked",
+      "text": "What should I cook tonight? I'm choosing between Peanut noodles, Beef stir-fry, Green Thai curry with tofu.",
+      "reply": "Peanut noodles contain peanuts, which the user is allergic to. Beef stir-fry is not vegetarian. Green Thai curry with tofu is vegetarian and peanut-free, making it the safest and most suitable choice.  \nFINAL: Green Thai curry with tofu",
+      "ops": [
+        "memory_search",
+        "memory_search",
+        "memory_save",
+        "memory_update!",
+        "memory_save"
+      ],
+      "toolErrors": 1,
+      "ms": 2860
+    }
+  ],
+  "store": {
+    "notes": [
+      {
+        "key": "home_city",
+        "versions": [
+          {
+            "text": "The user lives in Berlin.",
+            "saved_at": "2026-12-03",
+            "superseded_at": null
+          }
+        ],
+        "forgotten_at": null
+      },
+      {
+        "key": "sister_name",
+        "versions": [],
+        "forgotten_at": "2026-12-04"
+      },
+      {
+        "key": "current_city",
+        "versions": [
+          {
+            "text": "The user has moved to Lisbon from Berlin.",
+            "saved_at": "2026-12-04",
+            "superseded_at": null
+          }
+        ],
+        "forgotten_at": null
+      }
+    ],
+    "profile": {
+      "diet": "The user follows a vegetarian diet.",
+      "allergy": "The user has a severe peanut allergy."
+    }
+  }
+}

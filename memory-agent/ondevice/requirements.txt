@@ -1,0 +1,12 @@
+# On-device pipeline (Apple Silicon). The eval's own deps (openai, pydantic) are included.
+mlx-lm>=0.28
+huggingface_hub>=0.34
+openai>=1.44,<3
+pydantic>=2.6,<3
+# llama.cpp's convert_hf_to_gguf.py
+gguf>=0.17
+numpy
+sentencepiece
+transformers>=4.51
+safetensors
+torch

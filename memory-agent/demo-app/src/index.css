@@ -1,0 +1,79 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 95%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 14% 95%;
+    --muted-foreground: 220 9% 44%;
+    --accent: 243 75% 96%;
+    --accent-foreground: 243 60% 40%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 90%;
+    --input: 220 13% 88%;
+    --ring: 243 75% 59%;
+    --radius: 0.75rem;
+
+    --mem-save: 152 60% 38%;
+    --mem-update: 32 90% 46%;
+    --mem-forget: 350 75% 52%;
+    --mem-search: 200 85% 42%;
+    --mem-profile: 262 65% 55%;
+  }
+
+  .dark {
+    --background: 224 30% 7%;
+    --foreground: 210 40% 96%;
+    --card: 224 28% 10%;
+    --card-foreground: 210 40% 96%;
+    --popover: 224 28% 10%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 243 85% 68%;
+    --primary-foreground: 224 30% 7%;
+    --secondary: 223 22% 16%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 223 22% 16%;
+    --muted-foreground: 218 14% 65%;
+    --accent: 243 40% 20%;
+    --accent-foreground: 243 90% 85%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 223 20% 18%;
+    --input: 223 20% 22%;
+    --ring: 243 85% 68%;
+
+    --mem-save: 152 55% 50%;
+    --mem-update: 36 90% 58%;
+    --mem-forget: 350 80% 64%;
+    --mem-search: 199 85% 60%;
+    --mem-profile: 262 75% 72%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body,
+  #root {
+    @apply h-full;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+}

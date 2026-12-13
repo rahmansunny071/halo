@@ -1,0 +1,47 @@
+{
+ "spec": {
+  "name": "expo-grpo-b-300-1",
+  "deltas": [
+   {
+    "adapter": "sft-v2",
+    "scale": 1.0
+   },
+   {
+    "adapter": "grpo-b-300",
+    "scale": 1.0
+   }
+  ],
+  "steer": [],
+  "note": "ExPO/DoTS: SFT v2 + 1 x (grpo-b-300 delta)"
+ },
+ "proxy": 0.7699300194690201,
+ "kinds": {
+  "probe_search": 0.8393463079593224,
+  "session_forget": 0.7953696809363787,
+  "session_noforget": 0.8904794333174428,
+  "final_answer": 0.5545246556629364
+ },
+ "counts": {
+  "probe_search": 462,
+  "session_forget": 30,
+  "session_noforget": 90,
+  "final_answer": 345
+ },
+ "categories": {
+  "final_answer/abstain": 0.9655633061942774,
+  "final_answer/forget": 0.7571268593232396,
+  "final_answer/proactive": 0.003145428391215842,
+  "final_answer/recall": 0.6212433051576923,
+  "final_answer/update": 0.25765707899689144,
+  "probe_search/abstain": 0.9252042932999559,
+  "probe_search/forget": 0.42362090058689095,
+  "probe_search/proactive": 0.8293356267270892,
+  "probe_search/recall": 0.8600696900598331,
+  "probe_search/update": 0.955537040652841
+ },
+ "sources": {
+  "base": 0.6713278947592279,
+  "grpo-b-300": 0.7690970953069493,
+  "sft-v2": 0.7702327442625646
+ }
+}

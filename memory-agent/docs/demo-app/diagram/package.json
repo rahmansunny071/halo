@@ -1,0 +1,15 @@
+{
+  "name": "demo-layout-diagram",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "esbuild entry.js --bundle --format=esm --outfile=out/bundle.js --loader:.woff2=file --loader:.css=empty --define:process.env.NODE_ENV='\"production\"' --log-level=error && node render.cjs"
+  },
+  "devDependencies": {
+    "@excalidraw/excalidraw": "0.18.0",
+    "esbuild": "0.24.0",
+    "playwright": "1.49.1",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  }
+}

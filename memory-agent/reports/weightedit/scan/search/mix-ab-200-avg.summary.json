@@ -1,0 +1,51 @@
+{
+ "spec": {
+  "name": "mix-ab-200-avg",
+  "deltas": [
+   {
+    "adapter": "sft-v2",
+    "scale": 1.0
+   },
+   {
+    "adapter": "grpo-a-200",
+    "scale": 0.5
+   },
+   {
+    "adapter": "grpo-b-200",
+    "scale": 0.5
+   }
+  ],
+  "steer": [],
+  "note": "model soup of the two RL branches at 200 (DoTS-style averaging)"
+ },
+ "proxy": 0.7358565603637326,
+ "kinds": {
+  "probe_search": 0.8078948963253423,
+  "session_forget": 0.7469381104836335,
+  "session_noforget": 0.8810114607812957,
+  "final_answer": 0.5075817738646587
+ },
+ "counts": {
+  "probe_search": 447,
+  "session_forget": 33,
+  "session_noforget": 90,
+  "final_answer": 325
+ },
+ "categories": {
+  "final_answer/abstain": 0.9798184177233982,
+  "final_answer/forget": 0.6662769655629225,
+  "final_answer/proactive": 0.048570739696674865,
+  "final_answer/recall": 0.5554301728010347,
+  "final_answer/update": 0.2962035903063504,
+  "probe_search/abstain": 0.9070258229650535,
+  "probe_search/forget": 0.4372785102412392,
+  "probe_search/proactive": 0.7567912105638407,
+  "probe_search/recall": 0.8420630069050122,
+  "probe_search/update": 0.9199635614758643
+ },
+ "sources": {
+  "base": 0.6458175285997192,
+  "grpo-b-300": 0.7378483317229211,
+  "sft-v2": 0.7280958458313438
+ }
+}

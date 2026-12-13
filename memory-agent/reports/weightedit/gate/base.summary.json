@@ -1,0 +1,38 @@
+{
+ "spec": {
+  "name": "base",
+  "deltas": [],
+  "steer": [],
+  "note": ""
+ },
+ "proxy": 0.5188528339775296,
+ "kinds": {
+  "probe_search": 0.19086146367634577,
+  "session_forget": 0.4112612007550693,
+  "session_noforget": 0.9788336313100181,
+  "final_answer": 0.49445504016868536
+ },
+ "counts": {
+  "probe_search": 918,
+  "session_forget": 60,
+  "session_noforget": 180,
+  "final_answer": 672
+ },
+ "categories": {
+  "final_answer/abstain": 0.8410595352433137,
+  "final_answer/forget": 0.7381630299832096,
+  "final_answer/proactive": 0.030570313823966685,
+  "final_answer/recall": 0.540652444578038,
+  "final_answer/update": 0.227691281359649,
+  "probe_search/abstain": 0.3411961042205573,
+  "probe_search/forget": 0.004470908454755552,
+  "probe_search/proactive": 0.0005712826160535383,
+  "probe_search/recall": 0.3196960055466734,
+  "probe_search/update": 0.14568294527763193
+ },
+ "sources": {
+  "base": 0.3488301112473437,
+  "grpo-b-300": 0.40752669578413914,
+  "sft-v2": 0.4048732525248276
+ }
+}

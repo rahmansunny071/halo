@@ -1,0 +1,853 @@
+{
+ "store": {
+  "notes": [
+   {
+    "key": "current_company",
+    "versions": [
+     {
+      "text": "User works at Granite Logistics.",
+      "saved_at": "2026-01-02",
+      "superseded_at": null
+     }
+    ],
+    "forgotten_at": null
+   },
+   {
+    "key": "location",
+    "versions": [
+     {
+      "text": "User lives in El Paso.",
+      "saved_at": "2026-01-03",
+      "superseded_at": "2026-02-01"
+     },
+     {
+      "text": "User moved to Denver, Colorado.",
+      "saved_at": "2026-02-01",
+      "superseded_at": null
+     }
+    ],
+    "forgotten_at": null
+   },
+   {
+    "key": "car",
+    "versions": [
+     {
+      "text": "User drives a Honda Civic.",
+      "saved_at": "2026-01-04",
+      "superseded_at": null
+     }
+    ],
+    "forgotten_at": null
+   },
+   {
+    "key": "car_purchase",
+    "versions": [
+     {
+      "text": "User sold the old car and bought a Fiat 500.",
+      "saved_at": "2026-03-01",
+      "superseded_at": null
+     }
+    ],
+    "forgotten_at": null
+   },
+   {
+    "key": "sister_location",
+    "versions": [
+     {
+      "text": "User's sister lives in Charleston.",
+      "saved_at": "2026-01-05",
+      "superseded_at": null
+     }
+    ],
+    "forgotten_at": null
+   },
+   {
+    "key": "pet",
+    "versions": [
+     {
+      "text": "User has a cat named Miso.",
+      "saved_at": "2026-01-06",
+      "superseded_at": null
+     }
+    ],
+    "forgotten_at": null
+   },
+   {
+    "key": "dentist_appointment",
+    "versions": [
+     {
+      "text": "Dentist appointment on March 3 at 10am.",
+      "saved_at": "2026-01-07",
+      "superseded_at": "2026-02-20"
+     },
+     {
+      "text": "Dentist appointment moved to March 5 at 2pm.",
+      "saved_at": "2026-02-20",
+      "superseded_at": null
+     }
+    ],
+    "forgotten_at": null
+   },
+   {
+    "key": "old_phone",
+    "versions": [],
+    "forgotten_at": "2026-01-09"
+   }
+  ],
+  "profile": {
+   "Diet": "Vegetarian."
+  }
+ },
+ "configs": {
+  "original": {
+   "name": "original",
+   "stem": false,
+   "key_boost": 0,
+   "k1": 1.2,
+   "b": 0.75,
+   "fuzzy": 0.0,
+   "fuzzy_floor": 0.6,
+   "embed": 0.0,
+   "embed_floor": 0.3,
+   "min_score": 0.0,
+   "min_coverage": 0.0,
+   "fill": 0,
+   "fill_on_miss_only": false,
+   "order": "recency",
+   "history": false,
+   "keys_on_miss": false
+  },
+  "a-stem": {
+   "name": "a-stem",
+   "stem": true,
+   "key_boost": 0,
+   "k1": 1.2,
+   "b": 0.75,
+   "fuzzy": 0.0,
+   "fuzzy_floor": 0.6,
+   "embed": 0.0,
+   "embed_floor": 0.3,
+   "min_score": 0.0,
+   "min_coverage": 0.0,
+   "fill": 0,
+   "fill_on_miss_only": false,
+   "order": "recency",
+   "history": false,
+   "keys_on_miss": false
+  },
+  "a+f-score-order": {
+   "name": "a+f-score-order",
+   "stem": true,
+   "key_boost": 0,
+   "k1": 1.2,
+   "b": 0.75,
+   "fuzzy": 0.0,
+   "fuzzy_floor": 0.6,
+   "embed": 0.0,
+   "embed_floor": 0.3,
+   "min_score": 0.0,
+   "min_coverage": 0.0,
+   "fill": 0,
+   "fill_on_miss_only": false,
+   "order": "score",
+   "history": false,
+   "keys_on_miss": false
+  },
+  "a+f+key2": {
+   "name": "a+f+key2",
+   "stem": true,
+   "key_boost": 2,
+   "k1": 1.2,
+   "b": 0.75,
+   "fuzzy": 0.0,
+   "fuzzy_floor": 0.6,
+   "embed": 0.0,
+   "embed_floor": 0.3,
+   "min_score": 0.0,
+   "min_coverage": 0.0,
+   "fill": 0,
+   "fill_on_miss_only": false,
+   "order": "score",
+   "history": false,
+   "keys_on_miss": false
+  },
+  "a+cov0.3": {
+   "name": "a+cov0.3",
+   "stem": true,
+   "key_boost": 0,
+   "k1": 1.2,
+   "b": 0.75,
+   "fuzzy": 0.0,
+   "fuzzy_floor": 0.6,
+   "embed": 0.0,
+   "embed_floor": 0.3,
+   "min_score": 0.0,
+   "min_coverage": 0.3,
+   "fill": 0,
+   "fill_on_miss_only": false,
+   "order": "recency",
+   "history": false,
+   "keys_on_miss": false
+  },
+  "a+fuzzy0.5@0.7": {
+   "name": "a+fuzzy0.5@0.7",
+   "stem": true,
+   "key_boost": 0,
+   "k1": 1.2,
+   "b": 0.75,
+   "fuzzy": 0.5,
+   "fuzzy_floor": 0.7,
+   "embed": 0.0,
+   "embed_floor": 0.3,
+   "min_score": 0.0,
+   "min_coverage": 0.0,
+   "fill": 0,
+   "fill_on_miss_only": false,
+   "order": "recency",
+   "history": false,
+   "keys_on_miss": false
+  },
+  "a+c-fill3": {
+   "name": "a+c-fill3",
+   "stem": true,
+   "key_boost": 0,
+   "k1": 1.2,
+   "b": 0.75,
+   "fuzzy": 0.0,
+   "fuzzy_floor": 0.6,
+   "embed": 0.0,
+   "embed_floor": 0.3,
+   "min_score": 0.0,
+   "min_coverage": 0.0,
+   "fill": 3,
+   "fill_on_miss_only": false,
+   "order": "recency",
+   "history": false,
+   "keys_on_miss": false
+  },
+  "a+c-missfill8": {
+   "name": "a+c-missfill8",
+   "stem": true,
+   "key_boost": 0,
+   "k1": 1.2,
+   "b": 0.75,
+   "fuzzy": 0.0,
+   "fuzzy_floor": 0.6,
+   "embed": 0.0,
+   "embed_floor": 0.3,
+   "min_score": 0.0,
+   "min_coverage": 0.0,
+   "fill": 8,
+   "fill_on_miss_only": true,
+   "order": "recency",
+   "history": false,
+   "keys_on_miss": false
+  },
+  "ab-embed": {
+   "name": "ab-embed",
+   "stem": true,
+   "key_boost": 0,
+   "k1": 1.2,
+   "b": 0.75,
+   "fuzzy": 0.0,
+   "fuzzy_floor": 0.6,
+   "embed": 1.0,
+   "embed_floor": 0.2,
+   "min_score": 0.0,
+   "min_coverage": 0.0,
+   "fill": 0,
+   "fill_on_miss_only": false,
+   "order": "recency",
+   "history": false,
+   "keys_on_miss": false
+  },
+  "ab+e-history": {
+   "name": "ab+e-history",
+   "stem": true,
+   "key_boost": 0,
+   "k1": 1.2,
+   "b": 0.75,
+   "fuzzy": 0.0,
+   "fuzzy_floor": 0.6,
+   "embed": 1.0,
+   "embed_floor": 0.2,
+   "min_score": 0.0,
+   "min_coverage": 0.0,
+   "fill": 0,
+   "fill_on_miss_only": false,
+   "order": "recency",
+   "history": true,
+   "keys_on_miss": false
+  },
+  "v2": {
+   "name": "v2",
+   "stem": true,
+   "key_boost": 0,
+   "k1": 1.2,
+   "b": 0.75,
+   "fuzzy": 0.0,
+   "fuzzy_floor": 0.6,
+   "embed": 1.0,
+   "embed_floor": 0.2,
+   "min_score": 0.0,
+   "min_coverage": 0.0,
+   "fill": 0,
+   "fill_on_miss_only": false,
+   "order": "recency",
+   "history": true,
+   "keys_on_miss": true
+  }
+ },
+ "cases": [
+  {
+   "variant": "original",
+   "query": "work",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "original",
+   "query": "city",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "original",
+   "query": "car drive",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [car] (current, saved 2026-01-04) User drives a Honda Civic."
+  },
+  {
+   "variant": "original",
+   "query": "city live before move",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "original",
+   "query": "aunt live",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "original",
+   "query": "dentist appointment",
+   "output": "- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [dentist_appointment] (superseded, saved 2026-01-07) Dentist appointment on March 3 at 10am."
+  },
+  {
+   "variant": "original",
+   "query": "sister",
+   "output": "- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston."
+  },
+  {
+   "variant": "original",
+   "query": "pets",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "original",
+   "query": "nothing like this",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "original",
+   "query": "",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a-stem",
+   "query": "work",
+   "output": "- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "a-stem",
+   "query": "city",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a-stem",
+   "query": "car drive",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [car] (current, saved 2026-01-04) User drives a Honda Civic."
+  },
+  {
+   "variant": "a-stem",
+   "query": "city live before move",
+   "output": "- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [location] (current, saved 2026-02-01) User moved to Denver, Colorado.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso."
+  },
+  {
+   "variant": "a-stem",
+   "query": "aunt live",
+   "output": "- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso."
+  },
+  {
+   "variant": "a-stem",
+   "query": "dentist appointment",
+   "output": "- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [dentist_appointment] (superseded, saved 2026-01-07) Dentist appointment on March 3 at 10am."
+  },
+  {
+   "variant": "a-stem",
+   "query": "sister",
+   "output": "- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston."
+  },
+  {
+   "variant": "a-stem",
+   "query": "pets",
+   "output": "- [pet] (current, saved 2026-01-06) User has a cat named Miso."
+  },
+  {
+   "variant": "a-stem",
+   "query": "nothing like this",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a-stem",
+   "query": "",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a+f-score-order",
+   "query": "work",
+   "output": "- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "a+f-score-order",
+   "query": "city",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a+f-score-order",
+   "query": "car drive",
+   "output": "- [car] (current, saved 2026-01-04) User drives a Honda Civic.\n- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500."
+  },
+  {
+   "variant": "a+f-score-order",
+   "query": "city live before move",
+   "output": "- [location] (superseded, saved 2026-01-03) User lives in El Paso.\n- [location] (current, saved 2026-02-01) User moved to Denver, Colorado.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm."
+  },
+  {
+   "variant": "a+f-score-order",
+   "query": "aunt live",
+   "output": "- [location] (superseded, saved 2026-01-03) User lives in El Paso.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston."
+  },
+  {
+   "variant": "a+f-score-order",
+   "query": "dentist appointment",
+   "output": "- [dentist_appointment] (superseded, saved 2026-01-07) Dentist appointment on March 3 at 10am.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm."
+  },
+  {
+   "variant": "a+f-score-order",
+   "query": "sister",
+   "output": "- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston."
+  },
+  {
+   "variant": "a+f-score-order",
+   "query": "pets",
+   "output": "- [pet] (current, saved 2026-01-06) User has a cat named Miso."
+  },
+  {
+   "variant": "a+f-score-order",
+   "query": "nothing like this",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a+f-score-order",
+   "query": "",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a+f+key2",
+   "query": "work",
+   "output": "- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "a+f+key2",
+   "query": "city",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a+f+key2",
+   "query": "car drive",
+   "output": "- [car] (current, saved 2026-01-04) User drives a Honda Civic.\n- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500."
+  },
+  {
+   "variant": "a+f+key2",
+   "query": "city live before move",
+   "output": "- [location] (superseded, saved 2026-01-03) User lives in El Paso.\n- [location] (current, saved 2026-02-01) User moved to Denver, Colorado.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm."
+  },
+  {
+   "variant": "a+f+key2",
+   "query": "aunt live",
+   "output": "- [location] (superseded, saved 2026-01-03) User lives in El Paso.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston."
+  },
+  {
+   "variant": "a+f+key2",
+   "query": "dentist appointment",
+   "output": "- [dentist_appointment] (superseded, saved 2026-01-07) Dentist appointment on March 3 at 10am.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm."
+  },
+  {
+   "variant": "a+f+key2",
+   "query": "sister",
+   "output": "- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston."
+  },
+  {
+   "variant": "a+f+key2",
+   "query": "pets",
+   "output": "- [pet] (current, saved 2026-01-06) User has a cat named Miso."
+  },
+  {
+   "variant": "a+f+key2",
+   "query": "nothing like this",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a+f+key2",
+   "query": "",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a+cov0.3",
+   "query": "work",
+   "output": "- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "a+cov0.3",
+   "query": "city",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a+cov0.3",
+   "query": "car drive",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [car] (current, saved 2026-01-04) User drives a Honda Civic."
+  },
+  {
+   "variant": "a+cov0.3",
+   "query": "city live before move",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a+cov0.3",
+   "query": "aunt live",
+   "output": "- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso."
+  },
+  {
+   "variant": "a+cov0.3",
+   "query": "dentist appointment",
+   "output": "- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [dentist_appointment] (superseded, saved 2026-01-07) Dentist appointment on March 3 at 10am."
+  },
+  {
+   "variant": "a+cov0.3",
+   "query": "sister",
+   "output": "- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston."
+  },
+  {
+   "variant": "a+cov0.3",
+   "query": "pets",
+   "output": "- [pet] (current, saved 2026-01-06) User has a cat named Miso."
+  },
+  {
+   "variant": "a+cov0.3",
+   "query": "nothing like this",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a+cov0.3",
+   "query": "",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a+fuzzy0.5@0.7",
+   "query": "work",
+   "output": "- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "a+fuzzy0.5@0.7",
+   "query": "city",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a+fuzzy0.5@0.7",
+   "query": "car drive",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [car] (current, saved 2026-01-04) User drives a Honda Civic."
+  },
+  {
+   "variant": "a+fuzzy0.5@0.7",
+   "query": "city live before move",
+   "output": "- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [location] (current, saved 2026-02-01) User moved to Denver, Colorado.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso."
+  },
+  {
+   "variant": "a+fuzzy0.5@0.7",
+   "query": "aunt live",
+   "output": "- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso."
+  },
+  {
+   "variant": "a+fuzzy0.5@0.7",
+   "query": "dentist appointment",
+   "output": "- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [dentist_appointment] (superseded, saved 2026-01-07) Dentist appointment on March 3 at 10am."
+  },
+  {
+   "variant": "a+fuzzy0.5@0.7",
+   "query": "sister",
+   "output": "- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston."
+  },
+  {
+   "variant": "a+fuzzy0.5@0.7",
+   "query": "pets",
+   "output": "- [pet] (current, saved 2026-01-06) User has a cat named Miso."
+  },
+  {
+   "variant": "a+fuzzy0.5@0.7",
+   "query": "nothing like this",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a+fuzzy0.5@0.7",
+   "query": "",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a+c-fill3",
+   "query": "work",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "a+c-fill3",
+   "query": "city",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [location] (current, saved 2026-02-01) User moved to Denver, Colorado."
+  },
+  {
+   "variant": "a+c-fill3",
+   "query": "car drive",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [car] (current, saved 2026-01-04) User drives a Honda Civic."
+  },
+  {
+   "variant": "a+c-fill3",
+   "query": "city live before move",
+   "output": "- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [location] (current, saved 2026-02-01) User moved to Denver, Colorado.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso."
+  },
+  {
+   "variant": "a+c-fill3",
+   "query": "aunt live",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso."
+  },
+  {
+   "variant": "a+c-fill3",
+   "query": "dentist appointment",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [dentist_appointment] (superseded, saved 2026-01-07) Dentist appointment on March 3 at 10am."
+  },
+  {
+   "variant": "a+c-fill3",
+   "query": "sister",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston."
+  },
+  {
+   "variant": "a+c-fill3",
+   "query": "pets",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [pet] (current, saved 2026-01-06) User has a cat named Miso."
+  },
+  {
+   "variant": "a+c-fill3",
+   "query": "nothing like this",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [location] (current, saved 2026-02-01) User moved to Denver, Colorado."
+  },
+  {
+   "variant": "a+c-fill3",
+   "query": "",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "a+c-missfill8",
+   "query": "work",
+   "output": "- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "a+c-missfill8",
+   "query": "city",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [location] (current, saved 2026-02-01) User moved to Denver, Colorado.\n- [pet] (current, saved 2026-01-06) User has a cat named Miso.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [car] (current, saved 2026-01-04) User drives a Honda Civic.\n- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "a+c-missfill8",
+   "query": "car drive",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [car] (current, saved 2026-01-04) User drives a Honda Civic."
+  },
+  {
+   "variant": "a+c-missfill8",
+   "query": "city live before move",
+   "output": "- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [location] (current, saved 2026-02-01) User moved to Denver, Colorado.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso."
+  },
+  {
+   "variant": "a+c-missfill8",
+   "query": "aunt live",
+   "output": "- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso."
+  },
+  {
+   "variant": "a+c-missfill8",
+   "query": "dentist appointment",
+   "output": "- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [dentist_appointment] (superseded, saved 2026-01-07) Dentist appointment on March 3 at 10am."
+  },
+  {
+   "variant": "a+c-missfill8",
+   "query": "sister",
+   "output": "- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston."
+  },
+  {
+   "variant": "a+c-missfill8",
+   "query": "pets",
+   "output": "- [pet] (current, saved 2026-01-06) User has a cat named Miso."
+  },
+  {
+   "variant": "a+c-missfill8",
+   "query": "nothing like this",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [location] (current, saved 2026-02-01) User moved to Denver, Colorado.\n- [pet] (current, saved 2026-01-06) User has a cat named Miso.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [car] (current, saved 2026-01-04) User drives a Honda Civic.\n- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "a+c-missfill8",
+   "query": "",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "ab-embed",
+   "query": "work",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [location] (current, saved 2026-02-01) User moved to Denver, Colorado.\n- [old_phone] forgotten on request (2026-01-09); value erased\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [car] (current, saved 2026-01-04) User drives a Honda Civic.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso.\n- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "ab-embed",
+   "query": "city",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [dentist_appointment] (superseded, saved 2026-01-07) Dentist appointment on March 3 at 10am.\n- [pet] (current, saved 2026-01-06) User has a cat named Miso.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [car] (current, saved 2026-01-04) User drives a Honda Civic.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso.\n- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "ab-embed",
+   "query": "car drive",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [location] (current, saved 2026-02-01) User moved to Denver, Colorado.\n- [pet] (current, saved 2026-01-06) User has a cat named Miso.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [car] (current, saved 2026-01-04) User drives a Honda Civic.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso.\n- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "ab-embed",
+   "query": "city live before move",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [location] (current, saved 2026-02-01) User moved to Denver, Colorado.\n- [pet] (current, saved 2026-01-06) User has a cat named Miso.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [car] (current, saved 2026-01-04) User drives a Honda Civic.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso.\n- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "ab-embed",
+   "query": "aunt live",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [dentist_appointment] (superseded, saved 2026-01-07) Dentist appointment on March 3 at 10am.\n- [pet] (current, saved 2026-01-06) User has a cat named Miso.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [car] (current, saved 2026-01-04) User drives a Honda Civic.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso.\n- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "ab-embed",
+   "query": "dentist appointment",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [location] (current, saved 2026-02-01) User moved to Denver, Colorado.\n- [dentist_appointment] (superseded, saved 2026-01-07) Dentist appointment on March 3 at 10am.\n- [pet] (current, saved 2026-01-06) User has a cat named Miso.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso.\n- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "ab-embed",
+   "query": "sister",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [dentist_appointment] (superseded, saved 2026-01-07) Dentist appointment on March 3 at 10am.\n- [pet] (current, saved 2026-01-06) User has a cat named Miso.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [car] (current, saved 2026-01-04) User drives a Honda Civic.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso.\n- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "ab-embed",
+   "query": "pets",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [location] (current, saved 2026-02-01) User moved to Denver, Colorado.\n- [dentist_appointment] (superseded, saved 2026-01-07) Dentist appointment on March 3 at 10am.\n- [pet] (current, saved 2026-01-06) User has a cat named Miso.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso.\n- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "ab-embed",
+   "query": "nothing like this",
+   "output": "- [car_purchase] (current, saved 2026-03-01) User sold the old car and bought a Fiat 500.\n- [dentist_appointment] (current, saved 2026-02-20) Dentist appointment moved to March 5 at 2pm.\n- [old_phone] forgotten on request (2026-01-09); value erased\n- [dentist_appointment] (superseded, saved 2026-01-07) Dentist appointment on March 3 at 10am.\n- [pet] (current, saved 2026-01-06) User has a cat named Miso.\n- [sister_location] (current, saved 2026-01-05) User's sister lives in Charleston.\n- [location] (superseded, saved 2026-01-03) User lives in El Paso.\n- [current_company] (current, saved 2026-01-02) User works at Granite Logistics."
+  },
+  {
+   "variant": "ab-embed",
+   "query": "",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "ab+e-history",
+   "query": "work",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [car] now: User drives a Honda Civic. (saved 2026-01-04)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [old_phone] forgotten on request (2026-01-09); value erased\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "ab+e-history",
+   "query": "city",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [car] now: User drives a Honda Civic. (saved 2026-01-04)\n- [dentist_appointment] now: Dentist appointment moved to March 5 at 2pm. (saved 2026-02-20). Before: Dentist appointment on March 3 at 10am. (saved 2026-01-07, replaced 2026-02-20)\n- [pet] now: User has a cat named Miso. (saved 2026-01-06)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "ab+e-history",
+   "query": "car drive",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [car] now: User drives a Honda Civic. (saved 2026-01-04)\n- [dentist_appointment] now: Dentist appointment moved to March 5 at 2pm. (saved 2026-02-20). Before: Dentist appointment on March 3 at 10am. (saved 2026-01-07, replaced 2026-02-20)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [pet] now: User has a cat named Miso. (saved 2026-01-06)\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "ab+e-history",
+   "query": "city live before move",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [car] now: User drives a Honda Civic. (saved 2026-01-04)\n- [dentist_appointment] now: Dentist appointment moved to March 5 at 2pm. (saved 2026-02-20). Before: Dentist appointment on March 3 at 10am. (saved 2026-01-07, replaced 2026-02-20)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [pet] now: User has a cat named Miso. (saved 2026-01-06)\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "ab+e-history",
+   "query": "aunt live",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [car] now: User drives a Honda Civic. (saved 2026-01-04)\n- [dentist_appointment] now: Dentist appointment moved to March 5 at 2pm. (saved 2026-02-20). Before: Dentist appointment on March 3 at 10am. (saved 2026-01-07, replaced 2026-02-20)\n- [pet] now: User has a cat named Miso. (saved 2026-01-06)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "ab+e-history",
+   "query": "dentist appointment",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [dentist_appointment] now: Dentist appointment moved to March 5 at 2pm. (saved 2026-02-20). Before: Dentist appointment on March 3 at 10am. (saved 2026-01-07, replaced 2026-02-20)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [pet] now: User has a cat named Miso. (saved 2026-01-06)\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "ab+e-history",
+   "query": "sister",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [car] now: User drives a Honda Civic. (saved 2026-01-04)\n- [dentist_appointment] now: Dentist appointment moved to March 5 at 2pm. (saved 2026-02-20). Before: Dentist appointment on March 3 at 10am. (saved 2026-01-07, replaced 2026-02-20)\n- [pet] now: User has a cat named Miso. (saved 2026-01-06)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "ab+e-history",
+   "query": "pets",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [dentist_appointment] now: Dentist appointment moved to March 5 at 2pm. (saved 2026-02-20). Before: Dentist appointment on March 3 at 10am. (saved 2026-01-07, replaced 2026-02-20)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [pet] now: User has a cat named Miso. (saved 2026-01-06)\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "ab+e-history",
+   "query": "nothing like this",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [dentist_appointment] now: Dentist appointment moved to March 5 at 2pm. (saved 2026-02-20). Before: Dentist appointment on March 3 at 10am. (saved 2026-01-07, replaced 2026-02-20)\n- [old_phone] forgotten on request (2026-01-09); value erased\n- [pet] now: User has a cat named Miso. (saved 2026-01-06)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "ab+e-history",
+   "query": "",
+   "output": "No matching notes."
+  },
+  {
+   "variant": "v2",
+   "query": "work",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [car] now: User drives a Honda Civic. (saved 2026-01-04)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [old_phone] forgotten on request (2026-01-09); value erased\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "v2",
+   "query": "city",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [car] now: User drives a Honda Civic. (saved 2026-01-04)\n- [dentist_appointment] now: Dentist appointment moved to March 5 at 2pm. (saved 2026-02-20). Before: Dentist appointment on March 3 at 10am. (saved 2026-01-07, replaced 2026-02-20)\n- [pet] now: User has a cat named Miso. (saved 2026-01-06)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "v2",
+   "query": "car drive",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [car] now: User drives a Honda Civic. (saved 2026-01-04)\n- [dentist_appointment] now: Dentist appointment moved to March 5 at 2pm. (saved 2026-02-20). Before: Dentist appointment on March 3 at 10am. (saved 2026-01-07, replaced 2026-02-20)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [pet] now: User has a cat named Miso. (saved 2026-01-06)\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "v2",
+   "query": "city live before move",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [car] now: User drives a Honda Civic. (saved 2026-01-04)\n- [dentist_appointment] now: Dentist appointment moved to March 5 at 2pm. (saved 2026-02-20). Before: Dentist appointment on March 3 at 10am. (saved 2026-01-07, replaced 2026-02-20)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [pet] now: User has a cat named Miso. (saved 2026-01-06)\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "v2",
+   "query": "aunt live",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [car] now: User drives a Honda Civic. (saved 2026-01-04)\n- [dentist_appointment] now: Dentist appointment moved to March 5 at 2pm. (saved 2026-02-20). Before: Dentist appointment on March 3 at 10am. (saved 2026-01-07, replaced 2026-02-20)\n- [pet] now: User has a cat named Miso. (saved 2026-01-06)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "v2",
+   "query": "dentist appointment",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [dentist_appointment] now: Dentist appointment moved to March 5 at 2pm. (saved 2026-02-20). Before: Dentist appointment on March 3 at 10am. (saved 2026-01-07, replaced 2026-02-20)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [pet] now: User has a cat named Miso. (saved 2026-01-06)\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "v2",
+   "query": "sister",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [car] now: User drives a Honda Civic. (saved 2026-01-04)\n- [dentist_appointment] now: Dentist appointment moved to March 5 at 2pm. (saved 2026-02-20). Before: Dentist appointment on March 3 at 10am. (saved 2026-01-07, replaced 2026-02-20)\n- [pet] now: User has a cat named Miso. (saved 2026-01-06)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "v2",
+   "query": "pets",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [dentist_appointment] now: Dentist appointment moved to March 5 at 2pm. (saved 2026-02-20). Before: Dentist appointment on March 3 at 10am. (saved 2026-01-07, replaced 2026-02-20)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [pet] now: User has a cat named Miso. (saved 2026-01-06)\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "v2",
+   "query": "nothing like this",
+   "output": "- [car_purchase] now: User sold the old car and bought a Fiat 500. (saved 2026-03-01)\n- [dentist_appointment] now: Dentist appointment moved to March 5 at 2pm. (saved 2026-02-20). Before: Dentist appointment on March 3 at 10am. (saved 2026-01-07, replaced 2026-02-20)\n- [old_phone] forgotten on request (2026-01-09); value erased\n- [pet] now: User has a cat named Miso. (saved 2026-01-06)\n- [location] now: User moved to Denver, Colorado. (saved 2026-02-01). Before: User lives in El Paso. (saved 2026-01-03, replaced 2026-02-01)\n- [sister_location] now: User's sister lives in Charleston. (saved 2026-01-05)\n- [current_company] now: User works at Granite Logistics. (saved 2026-01-02)\n(Notes on the same topic are listed together, newest first.)"
+  },
+  {
+   "variant": "v2",
+   "query": "",
+   "output": "No matching notes. Saved keys: current_company, location, car, car_purchase, sister_location, pet, dentist_appointment."
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "about": "Lookup v2 benchmark sets. Run paths are relative to --results, episode files to --data. Tune on train/dev runs only; heldout is reported, never tuned on.",
+ "episodes": ["episodes_train.jsonl", "episodes_dev.jsonl", "episodes_test.jsonl"],
+ "sets": {
+  "tune": {
+   "teacher-v1": ["teacher-v1/oss120-s1/episodes.jsonl"],
+   "teacher-v1.1": ["teacher-v1.1/oss120-s2/episodes.jsonl", "teacher-v1.1/hint-full/episodes.jsonl"],
+   "ministral-dev": ["search-ablation/old/episodes.jsonl"]
+  },
+  "heldout": {
+   "base": ["evals/eval-base-test/seed0/episodes.jsonl", "evals/eval-base-test/seed1/episodes.jsonl", "evals/eval-base-test/seed2/episodes.jsonl"],
+   "sft-v2": ["evals/eval-sft-v2-test/seed0/episodes.jsonl", "evals/eval-sft-v2-test/seed1/episodes.jsonl", "evals/eval-sft-v2-test/seed2/episodes.jsonl"],
+   "rl-300": ["evals/eval-grpo-ab-b-300-test/seed0/episodes.jsonl", "evals/eval-grpo-ab-b-300-test/seed1/episodes.jsonl", "evals/eval-grpo-ab-b-300-test/seed2/episodes.jsonl"],
+   "baselines": ["baselines-v1.1/gpt-5-mini/episodes.jsonl", "baselines-v1.1/gpt-oss-120b/episodes.jsonl", "baselines-v1.1/ministral-8b/episodes.jsonl", "baselines-v1.1/mistral-large/episodes.jsonl", "baselines-v1.1/qwen3-30b-a3b-full/episodes.jsonl", "baselines-v1.1/muse-spark-1.3/episodes.jsonl", "baselines-v1.1/gpt-6-luna/episodes.jsonl"]
+  }
+ }
+}

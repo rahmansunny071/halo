@@ -1,0 +1,47 @@
+{
+ "spec": {
+  "name": "ref-g300",
+  "deltas": [
+   {
+    "adapter": "sft-v2",
+    "scale": 1.0
+   },
+   {
+    "adapter": "grpo-b-300",
+    "scale": 1.0
+   }
+  ],
+  "steer": [],
+  "note": ""
+ },
+ "proxy": 0.7737153050954056,
+ "kinds": {
+  "probe_search": 0.8541302641501688,
+  "session_forget": 0.9032546713085471,
+  "session_noforget": 0.8876057289445726,
+  "final_answer": 0.449870555978334
+ },
+ "counts": {
+  "probe_search": 186,
+  "session_forget": 21,
+  "session_noforget": 36,
+  "final_answer": 133
+ },
+ "categories": {
+  "final_answer/abstain": 0.9663291071308651,
+  "final_answer/forget": 0.5451003590675648,
+  "final_answer/proactive": 0.006045407532733294,
+  "final_answer/recall": 0.508722579474873,
+  "final_answer/update": 0.3159643398725651,
+  "probe_search/abstain": 0.8845104787577465,
+  "probe_search/forget": 0.6080482873521351,
+  "probe_search/proactive": 0.8732430395785918,
+  "probe_search/recall": 0.8849281316220724,
+  "probe_search/update": 0.9576805633134062
+ },
+ "sources": {
+  "base": 0.6563092221507636,
+  "grpo-b-300": 0.7574013229856469,
+  "sft-v2": 0.7373757878927191
+ }
+}

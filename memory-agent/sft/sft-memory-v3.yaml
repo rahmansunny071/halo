@@ -1,0 +1,44 @@
+# SFT v3 (L15): SFT v2's hyperparameters, on the lookup-v2 teacher re-roll plus ~15%
+# self-distilled general rows (sft/v3/build.py). On HF Jobs: hfjobs/launch.py sft --data hf://datasets/Sajjadur/memento-train/sft-v3
+# mounts the data read-only at /mnt/halo/data/sft; output_dir is set per run there.
+# SFT: Qwen3-4B LoRA on the memory-agent teacher trajectories (teacher.py output: one conversation
+# per row, `messages` plus the memory `tools` specs). Run on Modal with `modal/train.py sft`, which
+# mounts the `halo-runs` volume at /mnt/halo and sets output_dir per run.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2
+
+dataset:
+- /mnt/halo/data/sft/train.jsonl   # sft/v3/build.py output, published as Sajjadur/memento-train sft-v3/train.jsonl
+conversation_field: messages
+tools_field: tools
+assistant_message_template: "<|im_start|>assistant\n"
+test_size: 0.02
+
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 8
+num_train_epochs: 2.0
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 16
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+max_length: 8192                   # a session-update conversation is the longest row
+packing: true
+
+output_dir: /outputs/sft-v3
+eval_strategy: steps
+eval_steps: 25                  # v2: ~70 steps (2,783 rows packed); v3 has more rows
+save_strategy: steps
+save_steps: 25
+save_total_limit: 2
+save_only_model: false          # keep optimizer and scheduler state, so a resume is exact (Dec 4)
+logging_steps: 1
+logging_first_step: true
+report_to: none

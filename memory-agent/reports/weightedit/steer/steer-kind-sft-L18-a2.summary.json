@@ -1,0 +1,50 @@
+{
+ "spec": {
+  "name": "steer-kind-sft-L18-a2",
+  "deltas": [
+   {
+    "adapter": "sft-v2",
+    "scale": 1.0
+   }
+  ],
+  "steer": [
+   {
+    "vector": "results/weightedit/vec-forget-kind.npy",
+    "layer": 18,
+    "alpha": 2.0,
+    "normalize": false
+   }
+  ],
+  "note": "kind forget vector at layer 18, 2x the mean difference, decision tokens only"
+ },
+ "proxy": 0.6771170167826722,
+ "kinds": {
+  "probe_search": 0.610535626345848,
+  "session_forget": 0.7114297460846312,
+  "session_noforget": 0.9395026719410237,
+  "final_answer": 0.4470000227591861
+ },
+ "counts": {
+  "probe_search": 186,
+  "session_forget": 21,
+  "session_noforget": 36,
+  "final_answer": 133
+ },
+ "categories": {
+  "final_answer/abstain": 0.9665600268813936,
+  "final_answer/forget": 0.5448732922398162,
+  "final_answer/proactive": 0.009064442781321439,
+  "final_answer/recall": 0.5028034606583157,
+  "final_answer/update": 0.3087093691199527,
+  "probe_search/abstain": 0.5939836284911386,
+  "probe_search/forget": 0.34908724742339214,
+  "probe_search/proactive": 0.5797299247910151,
+  "probe_search/recall": 0.6614503952771337,
+  "probe_search/update": 0.7838020277419755
+ },
+ "sources": {
+  "base": 0.5333171989174238,
+  "grpo-b-300": 0.6242237864423474,
+  "sft-v2": 0.6117470413887476
+ }
+}
